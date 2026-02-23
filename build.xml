@@ -1,0 +1,44 @@
+<project name="JDBC" default="jar" basedir=".">
+
+    <!-- ===== Directories ===== -->
+    <property name="src.dir" value="src"/>
+    <property name="build.dir" value="build"/>
+    <property name="classes.dir" value="${build.dir}/classes"/>
+    <property name="lib.dir" value="lib"/>
+    <property name="jar.dir" value="dist"/>
+    <property name="jar.name" value="DynamicOrderSystem.jar"/>
+
+    <!-- ===== Classpath ===== -->
+    <path id="project.classpath">
+        <fileset dir="${lib.dir}">
+            <include name="**/*.jar"/>
+        </fileset>
+    </path>
+
+    <!-- ===== Clean ===== -->
+    <target name="clean">
+        <delete dir="${build.dir}"/>
+        <delete dir="${jar.dir}"/>
+    </target>
+
+    <!-- ===== Compile ===== -->
+    <target name="compile">
+        <mkdir dir="${classes.dir}"/>
+        <javac srcdir="${src.dir}" destdir="${classes.dir}" includeantruntime="false">
+            <classpath refid="project.classpath"/>
+        </javac>
+    </target>
+
+    <!-- ===== Build JAR ===== -->
+    <target name="jar" depends="compile">
+        <mkdir dir="${jar.dir}"/>
+        <jar destfile="${jar.dir}/${jar.name}" basedir="${classes.dir}">
+            <manifest>
+                <attribute name="Main-Class" value="DynamicOrderSystem"/>
+                <attribute name="Class-Path" value="lib/postgresql-42.x.x.jar"/>
+            </manifest>
+        </jar>
+        <echo message="JAR created at ${jar.dir}/${jar.name}"/>
+    </target>
+
+</project>
